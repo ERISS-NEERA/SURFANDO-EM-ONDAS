@@ -1,0 +1,465 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+:root {
+    --neon-pink: #FF00FF; /* Rosa neon */
+    --neon-purple: #8A2BE2; /* Roxo neon */
+    --neon-yellow: #FFFF00; /* Amarelo neon */
+    --bg-dark: #0a0a0a;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Press Start 2P', cursive;
+    background-color: var(--bg-dark);
+    position: relative;
+    color: white;
+}
+
+/* Efeito de TV Antiga (CRT) */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 100;
+    pointer-events: none; /* Não interfere com cliques */
+    animation: crtScanline 8s linear infinite;
+    opacity: 0.7;
+}
+
+.crt-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 100px rgba(0, 255, 255, 0.2), inset 0 0 50px rgba(255, 0, 255, 0.2);
+    filter: blur(2px);
+    opacity: 0.3;
+}
+
+@keyframes crtScanline {
+    0% { background-position: 0% 0%, 0% 0%; }
+    100% { background-position: 0% 100%, 0% 0%; }
+}
+
+/* Background animado com ondas */
+.background-waves {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.background-waves::before,
+.background-waves::after {
+    content: '';
+    position: absolute;
+    background: radial-gradient(circle, rgba(var(--wave-color), 0.3) 10%, transparent 70%);
+    animation: waveMovement var(--duration) linear infinite;
+    border-radius: 50%;
+    opacity: var(--opacity);
+    width: var(--size);
+    height: var(--size);
+    filter: blur(var(--blur));
+}
+
+.background-waves::before {
+    --wave-color: 255, 0, 255; /* Rosa */
+    --duration: 20s;
+    --opacity: 1.0;
+    --size: 400px;
+    --blur: 20px;
+    left: -100px;
+    top: 10%;
+    animation-delay: 0s;
+}
+
+.background-waves::after {
+    --wave-color: 138, 43, 226; /* Roxo */
+    --duration: 25s;
+    --opacity: 1.0;
+    --size: 500px;
+    --blur: 30px;
+    right: -150px;
+    bottom: 5%;
+    animation-delay: -10s;
+}
+
+@keyframes waveMovement {
+    0% { transform: translate(0, 0) scale(0.8); opacity: var(--opacity); }
+    50% { transform: translate(100vw, 50vh) scale(1.2); opacity: calc(var(--opacity) * 0.7); }
+    100% { transform: translate(200vw, 100vh) scale(0.8); opacity: var(--opacity); }
+}
+
+/* Rostos de Cientistas (apenas placeholders visuais por enquanto) */
+.scientist-face {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(var(--neon-color), 0.5);
+    box-shadow: 0 0 15px rgba(var(--neon-color), 0.7), inset 0 0 10px rgba(var(--neon-color), 0.5);
+    z-index: 5;
+    animation: floatAndFade 15s ease-in-out infinite alternate;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%) brightness(50%); /* Efeito de TV antiga */
+    opacity: 0.3;
+    transition: opacity 0.5s;
+}
+
+.scientist-face:hover {
+    opacity: 1;
+    filter: grayscale(0%) brightness(100%);
+}
+
+/* Posições dos cientistas (exemplo, você pode adicionar mais e ajustar) */
+#scientist1 { top: 15%; left: 5%; background-image: url('https://upload.wikimedia.org/wikipedia/commons/4/41/Christian_Huygens_cropped.jpg'); --neon-color: 255,0,255; animation-delay: 0s; } /* Huygens */
+#scientist2 { bottom: 10%; right: 8%; background-image: url('https://upload.wikimedia.org/wikipedia/commons/8/87/James_Clerk_Maxwell.jpg'); --neon-color: 138,43,226; animation-delay: 5s; } /* Maxwell */
+#scientist3 { top: 5%; right: 20%; background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Isaac_Newton_family_portrait.jpg/800px-Isaac_Newton_family_portrait.jpg'); --neon-color: 255,255,0; animation-delay: 10s; } /* Newton */
+#scientist4 { bottom: 20%; left: 25%; background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/ea/Thomas_Young_portrait.jpg'); --neon-color: 0,255,255; animation-delay: 2s; } /* Thomas Young */
+
+
+@keyframes floatAndFade {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+    50% { transform: translateY(-20px) rotate(5deg); opacity: 0.5; }
+    100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+}
+
+
+.container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-title {
+    font-family: 'Orbitron', sans-serif; /* Fonte mais futurista para o título */
+    font-size: 5em; /* Tamanho grande para o título */
+    text-shadow: 
+        0 0 10px var(--neon-pink),
+        0 0 20px var(--neon-pink),
+        0 0 30px var(--neon-purple),
+        0 0 40px var(--neon-purple),
+        0 0 50px var(--neon-pink);
+    color: transparent; /* A cor será definida pelos text-shadows */
+    margin-bottom: 40px;
+    letter-spacing: 5px;
+    position: relative;
+    top: -50px; /* Um pouco acima do centro */
+    perspective: 1000px; /* Para o efeito 3D de perspectiva */
+    display: inline-block; /* Para as spans se alinharem */
+}
+
+.game-title span {
+    display: inline-block;
+    color: var(--neon-pink); /* Cor base */
+    text-shadow: 
+        -2px -2px 5px var(--neon-purple), /* Sombra roxa para perspectiva */
+        2px 2px 5px var(--neon-pink),    /* Luz rosa para perspectiva */
+        0 0 15px var(--neon-pink),
+        0 0 25px var(--neon-purple);
+    animation: waveText 2s ease-in-out infinite alternate calc(var(--i) * 0.1s);
+    transform-origin: bottom center; /* Ponto de rotação para a onda */
+}
+
+@keyframes waveText {
+    0% { transform: translateY(0) rotateX(0deg); }
+    50% { transform: translateY(-10px) rotateX(10deg); } /* Sobe e inclina */
+    100% { transform: translateY(0) rotateX(0deg); }
+}
+
+
+.neon-button {
+    background-color: transparent;
+    border: 2px solid var(--neon-yellow);
+    padding: 15px 30px;
+    font-size: 2em;
+    font-family: 'Press Start 2P', cursive;
+    color: var(--neon-yellow);
+    cursor: pointer;
+    box-shadow: 
+        0 0 10px var(--neon-yellow),
+        0 0 20px var(--neon-yellow),
+        0 0 30px var(--neon-yellow),
+        0 0 40px var(--neon-yellow);
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    z-index: 10;
+    margin-top: 20px;
+}
+
+.neon-button:hover {
+    background-color: var(--neon-yellow);
+    color: var(--bg-dark);
+    text-shadow: none;
+    box-shadow: 
+        0 0 5px var(--neon-yellow),
+        0 0 15px var(--neon-yellow),
+        0 0 25px var(--neon-yellow);
+}
+
+/* Responsividade básica */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 3em;
+        top: -30px;
+    }
+    .neon-button {
+        font-size: 1.5em;
+        padding: 12px 25px;
+    }
+    .scientist-face {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 2em;
+        top: -20px;
+        letter-spacing: 2px;
+    }
+    .game-title span {
+        animation: waveText 1.5s ease-in-out infinite alternate calc(var(--i) * 0.05s);
+    }
+    .neon-button {
+        font-size: 1.2em;
+        padding: 10px 20px;
+    }
+    .scientist-face {
+        width: 40px;
+        height: 40px;
+    }
+}
+/* Adicionar ao final do seu style.css */
+
+/* Estilos para Títulos de Página */
+.page-title {
+    font-size: 2.5em;
+    color: var(--neon-yellow);
+    text-shadow: 0 0 10px var(--neon-yellow), 0 0 15px var(--neon-yellow);
+    margin-bottom: 40px;
+}
+
+/* Estilos para a tela de seleção de jogadores */
+.select-container {
+    margin-bottom: 50px;
+}
+
+.player-select {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.5em;
+    padding: 15px;
+    background-color: var(--bg-dark);
+    color: var(--neon-pink);
+    border: 2px solid var(--neon-pink);
+    box-shadow: 0 0 10px var(--neon-pink);
+    outline: none;
+    cursor: pointer;
+}
+
+.player-select option {
+    background-color: var(--bg-dark);
+    color: white;
+}
+
+/* Estilos para a tela de personalização */
+.container-customize {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.customization-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.player-selection-box {
+    border: 2px solid var(--neon-purple);
+    box-shadow: 0 0 15px var(--neon-purple);
+    padding: 20px;
+    background-color: rgba(10, 10, 10, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.player-selection-box h3 {
+    font-size: 1.5em;
+    color: var(--neon-pink);
+    text-shadow: 0 0 5px var(--neon-pink);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.pawns-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.pawn-option {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid var(--neon-purple);
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.2s ease-in-out;
+}
+
+.pawn-option:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--neon-yellow);
+    border-color: var(--neon-yellow);
+}
+
+/* Estilos de estado do peão */
+.pawn-option.selected {
+    border-color: var(--neon-yellow);
+    box-shadow: 0 0 20px var(--neon-yellow), inset 0 0 15px rgba(255, 255, 0, 0.5);
+    transform: scale(1.15);
+}
+
+.pawn-option.disabled {
+    filter: grayscale(100%);
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+/* --- Background de Viagem Espacial --- */
+@keyframes move-twink-back { from {background-position:0 0;} to {background-position:-10000px 5000px;} }
+.stars { position:fixed; top:0; left:0; right:0; bottom:0; width:100%; height:100%; display:block; z-index: -1; background:#000 url(https://www.script-tutorials.com/demos/360/images/stars.png) repeat top center; }
+.stars2 { position:fixed; top:0; left:0; right:0; bottom:0; width:100%; height:100%; display:block; z-index: -1; background:transparent url(https://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center; animation:move-twink-back 200s linear infinite; }
+
+.stars { 
+    position:fixed; 
+    top:0; 
+    left:0; 
+    right:0; 
+    bottom:0; 
+    width:100%; 
+    height:100%; 
+    display:block; 
+    z-index: -1; 
+    background:#000 url(https://www.script-tutorials.com/demos/360/images/stars.png) repeat top center; 
+}
+
+.stars2 { 
+    position:fixed; 
+    top:0; 
+    left:0; 
+    right:0; 
+    bottom:0; 
+    width:100%; 
+    height:100%; 
+    display:block; 
+    z-index: -1; 
+    background:transparent url(https://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center; 
+    animation:move-twink-back 200s linear infinite; 
+}
+.stars { background:#000 url(https://www.script-tutorials.com/demos/360/images/stars.png) repeat top center; }
+.stars2 { background:transparent url(https://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center; -moz-animation:move-twink-back 200s linear infinite; -ms-animation:move-twink-back 200s linear infinite; -o-animation:move-twink-back 200s linear infinite; -webkit-animation:move-twink-back 200s linear infinite; animation:move-twink-back 200s linear infinite; }
+
+/* --- Layout Principal do Jogo --- */
+#game-viewport { width: 100vw; height: 100vh; overflow: hidden; position: relative; }
+#game-board { position: relative; width: 4000px; height: 3000px; transition: transform 1.5s ease-in-out; }
+
+
+#game-board {
+    position: relative;
+    /* Tamanho grande para o tabuleiro se mover dentro do viewport */
+    width: 4000px; 
+    height: 3000px;
+    transition: transform 1.5s ease-in-out; /* Animação suave da câmera */
+}
+
+/* --- Casas do Tabuleiro (Guias Visuais) --- */
+.space { position: absolute; width: 100px; height: 100px; background-color: transparent; border: none; border-radius: 50%; box-shadow: none; display: flex; justify-content: center; align-items: center; font-family: 'Orbitron', sans-serif; font-size: 1.5em; color: rgba(255, 255, 255, 0.4); z-index: 2; }
+.space.start, .space.end { color: var(--neon-yellow); font-weight: bold; font-size: 1.8em; }
+
+.space.start, .space.end {
+    color: var(--neon-yellow); /* Destaca o número do início e do fim */
+    font-weight: bold;
+    font-size: 1.8em;
+}
+
+/* --- Peões dos Jogadores --- */
+.pawn { position: absolute; width: 40px; height: 40px; background-size: cover; background-position: center; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px white, 0 0 15px white; transition: top 0.5s ease-in-out, left 0.5s ease-in-out; z-index: 10; }
+
+
+/* --- Interface do Usuário (UI) --- */
+#game-ui { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: rgba(10, 10, 10, 0.7); backdrop-filter: blur(5px); border-top: 2px solid var(--neon-purple); box-shadow: 0 0 20px var(--neon-purple); padding: 15px 30px; border-radius: 15px 15px 0 0; display: flex; align-items: center; gap: 40px; z-index: 100; }
+.player-info { text-align: center; }
+.player-info p { margin: 0; font-size: 0.8em; color: #ccc; }
+.player-info h2 { margin: 5px 0 0 0; color: var(--neon-yellow); }
+.dice-container { text-align: center; }
+.dice { width: 80px; height: 80px; background-color: #fff; border: 3px solid var(--neon-yellow); border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 3em; color: var(--bg-dark); margin: 0 auto 10px auto; }
+.neon-button-small { background-color: transparent; border: 2px solid var(--neon-yellow); padding: 10px 20px; font-size: 1em; font-family: 'Press Start 2P', cursive; color: var(--neon-yellow); cursor: pointer; box-shadow: 0 0 10px var(--neon-yellow); transition: all 0.3s ease-in-out; }
+.neon-button-small:hover { background-color: var(--neon-yellow); color: var(--bg-dark); }
+.neon-button-small:disabled { cursor: not-allowed; opacity: 0.5; }
+
+/* --- Modal de Perguntas --- */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px); display: flex; justify-content: center; align-items: center; z-index: 200; opacity: 1; transition: opacity 0.3s ease; }
+.modal.hidden { opacity: 0; pointer-events: none; }
+.modal-content { background-color: var(--bg-dark); padding: 30px; border: 2px solid var(--neon-purple); box-shadow: 0 0 25px var(--neon-purple); border-radius: 10px; width: 90%; max-width: 700px; text-align: left; }
+.modal-content h3 { font-size: 1.2em; margin-top: 0; margin-bottom: 25px; color: var(--neon-pink); text-align: center; }
+.options-container { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
+.option-item { display: flex; align-items: center; gap: 15px; padding: 15px; border: 2px solid var(--neon-purple); border-radius: 8px; cursor: pointer; transition: all 0.2s ease; }
+.option-item:hover { background-color: var(--neon-purple); }
+.option-label { flex-grow: 1; cursor: pointer; }
+.option-radio { -webkit-appearance: none; appearance: none; background-color: var(--bg-dark); margin: 0; font: inherit; color: var(--neon-pink); width: 1.15em; height: 1.15em; border: 0.15em solid var(--neon-pink); border-radius: 50%; transform: translateY(-0.075em); display: grid; place-content: center; cursor: pointer; }
+.option-radio::before { content: ""; width: 0.65em; height: 0.65em; border-radius: 50%; transform: scale(0); transition: 120ms transform ease-in-out; box-shadow: inset 1em 1em var(--neon-pink); }
+.option-radio:checked::before { transform: scale(1); }
+.option-item.selected { /* Classe para quando for selecionado via JS (opcional) */
+    background-color: var(--neon-pink);
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 15px var(--neon-pink);
+}
+/* --- Estilos do Caminho SVG --- */
+#board-path-svg { width: 100%; height: 100%; position: absolute; top: 0; left: 0; z-index: 1; }
+.path-background { fill: none; stroke-width: 70px; stroke: var(--neon-purple); stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 15px var(--neon-purple)); }
+.path-foreground { fill: none; stroke-width: 60px; stroke: var(--bg-dark); stroke-linecap: round; stroke-linejoin: round; }
+/* --- Animação do Dado --- */
+@keyframes roll-dice-animation {
+  0% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-20deg) translateX(-10px) scale(1.1); }
+  40% { transform: rotate(20deg) translateX(10px) scale(1.1); }
+  60% { transform: rotate(-10deg) translateX(-5px) scale(1.1); }
+  80% { transform: rotate(10deg) translateX(5px) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.dice.rolling {
+  animation: roll-dice-animation 1s ease;
+}
+#game-viewport.panning {
+    cursor: grabbing;
+}

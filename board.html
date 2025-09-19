@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surfando em Ondas - O Jogo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="stars2"></div>
+
+    <div id="game-viewport">
+        <div id="game-board">
+            <svg id="board-path-svg"></svg>
+            
+            </div>
+    </div>
+
+    <div id="game-ui">
+        <div class="player-info">
+            <p>Vez do jogador:</p>
+            <h2 id="currentPlayerName">Jogador 1</h2>
+        </div>
+        <div class="dice-container">
+            <div id="dice" class="dice">?</div>
+            <button id="rollDiceButton" class="neon-button-small">Lançar Dado</button>
+        </div>
+    </div>
+
+    <div id="question-modal" class="modal hidden">
+        <div id="game-alert-modal" class="modal hidden">
+    <div class="modal-content alert-content">
+        <p id="game-alert-text"></p>
+        <button id="game-alert-ok-button" class="neon-button-small">OK</button>
+    </div>
+</div>
+        <div class="modal-content">
+            <h3 id="question-text">Aqui vai a pergunta sobre ondulatória...</h3>
+            <div id="options-container" class="options-container">
+                </div>
+            <button id="confirmAnswerButton" class="neon-button-small">Confirmar</button>
+        </div>
+    </div>
+
+    <script src="board.js"></script>
+</body>
+</html>
